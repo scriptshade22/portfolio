@@ -1,0 +1,8 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+const links = [{ href: '/', label: 'Home' }, { href: '/projects', label: 'Projects' }, { href: '/about', label: 'About' }, { href: '/resume', label: 'Resume' }, { href: '/contact', label: 'Contact' }];
+function Monogram(){return <svg className="sk-mark" viewBox="0 0 44 44" role="img" aria-label="SK"><path d="M30.5 8.5H14.8c-4.1 0-6.3 2.1-6.3 5.5 0 2.8 1.8 4.3 5.6 5.7l12.1 4.4c3.5 1.3 5.2 2.8 5.2 5.7 0 3.7-2.5 5.8-6.8 5.8H9.2M34 9 10 35" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M34 9v8m0-8h-8" fill="none" stroke="#a89bff" strokeWidth="2.2" strokeLinecap="round"/></svg>}
+export function Nav() { const path=usePathname(); const [open,setOpen]=useState(false); return <header className="site-header"><Link href="/" className="wordmark" aria-label="Stefon Kye home"><Monogram/><span className="wordmark-name">STEFON KYE</span></Link><button className="menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={`nav-dock ${open?'nav-open':''}`} aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={path===link.href?'page':undefined} onClick={()=>setOpen(false)}>{link.label}</Link>)}<Link className="nav-cta" href="/contact" onClick={()=>setOpen(false)}>Let’s talk <ArrowUpRight size={14}/></Link></nav></header>; }

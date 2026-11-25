@@ -1,0 +1,20 @@
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1128 / 640;
+  object-fit: contain;
+  border-radius: 11px;
+  background: #0d0e13;
+}
+
+.frame:global(.aurey-visual) {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.frame > :global(.visual-caption) {
+  position: static;
+}

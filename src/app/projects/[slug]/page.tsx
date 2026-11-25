@@ -1,0 +1,13 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { findProject, projects } from '@/lib/projects';
+import { SpotlightGlassCard } from '@/components/spotlight-glass-card';
+export function generateStaticParams() { return projects.map(project => ({ slug: project.slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const project = findProject(slug); return { title: project?.name ?? 'Project', description: project?.description }; }
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+ const { slug } = await params; const project = findProject(slug); if (!project) notFound();
+ const sections = [['Overview', project.overview], ['The problem', project.problem], ['My role', project.role], ['Architecture', project.architecture], ['Verification', project.verification], ['Outcome', project.outcome], ['Known limitations', project.limitations], ['Future work', project.future]];
+ return <div className="page-shell"><article className="subpage"><Link href="/projects" className="text-link"><ArrowLeft size={15}/> Back to projects</Link><p className="eyebrow" style={{marginTop:38}}>{project.category}</p><h1>{project.name}<span className="accent-text">.</span></h1><p className="subpage-lead">{project.description}</p><div className="case-meta"><span>{project.status}</span><span>{project.repository === 'private' ? 'PRIVATE SOURCE' : project.repository === 'public' ? 'PUBLIC SOURCE' : 'REPOSITORY PENDING'}</span>{project.stack.map(item => <span key={item}>{item}</span>)}</div><div className="case-grid">{sections.map(([title, body]) => <SpotlightGlassCard key={title} className="case-block"><h2>{title}</h2><p>{body}</p></SpotlightGlassCard>)}<SpotlightGlassCard className="case-block"><h2>Engineering decisions</h2>{project.decisions.length ? <ul>{project.decisions.map(d => <li key={d}>{d}</li>)}</ul> : <p className="placeholder-note">Decision details will be added after evidence review.</p>}</SpotlightGlassCard><SpotlightGlassCard className="case-block"><h2>Evidence & links</h2><p>{project.repository === 'private' ? 'Source repository is private.' : 'Repository link is pending confirmation.'}</p>{project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">Visit live product <ArrowUpRight size={14}/></a>}<p className="placeholder-note">Screenshots and verified outcomes will be added when available.</p></SpotlightGlassCard></div></article></div>;
+}

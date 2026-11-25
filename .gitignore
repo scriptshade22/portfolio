@@ -1,0 +1,16 @@
+/node_modules
+/.next
+/out
+/build
+/coverage
+*.tsbuildinfo
+.env*
+.DS_Store
+
+/next-env.d.ts
+/.vercel
+*.pem
+*.key
+*.p12
+*.pfx
+*.log

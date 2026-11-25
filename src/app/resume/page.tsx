@@ -1,0 +1,4 @@
+import type { Metadata } from 'next';
+import { Download } from 'lucide-react';
+export const metadata: Metadata = { title: 'Resume', description: 'Resume for Stefon Kye.' };
+export default function ResumePage() { return <div className="page-shell"><section className="subpage"><p className="eyebrow">EXPERIENCE & BACKGROUND</p><h1>Resume<span className="accent-text">.</span></h1><p className="subpage-lead">A clear view of the work, tools, and experience behind the projects.</p><div className="resume-card glass-card"><h2>Resume document coming soon</h2><p>This page is ready for a verified resume PDF. No employment history or credentials have been invented for this shell.</p><span className="status-note"><Download size={14} style={{verticalAlign:'middle',marginRight:8}}/>PDF PLACEHOLDER</span></div></section></div>; }
