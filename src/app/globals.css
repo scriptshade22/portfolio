@@ -180,22 +180,85 @@ body{position:relative;isolation:isolate;background:#08090b}main,.site-footer{po
   }
 }
 
-/* Keep the original copy track (40% of the space left by the old 60px gap). */
-@media (min-width: 901px) {
-  #featured .featured-grid:has(.aurey-visual video) {
-    grid-template-columns: calc(40% - 24px) minmax(0, 1fr);
-    column-gap: 24px;
-    --aurey-extension: clamp(0px, 50vw - 622px, 119px);
-    /* 36px reclaimed from the gap and 14px from the frame's side insets. */
-    --aurey-height-gain: calc((50px + var(--aurey-extension)) * 640 / 1128);
-    padding-bottom: var(--aurey-height-gain);
+/* Desktop content grid shared by the page, navigation and footer. */
+@media (min-width: 1100px) {
+  :root {
+    --page-gutter: clamp(32px, 3vw, 60px);
+    --content-width: min(1504px, calc(100% - 2 * var(--page-gutter)));
+    --column-gap: clamp(24px, 1.8vw, 32px);
+    --section-space: clamp(76px, 6vw, 96px);
   }
 
-  #featured .aurey-visual:has(video) {
-    width: calc(100% + var(--aurey-extension));
-    padding-inline: 16px;
-    margin-bottom: calc(-1 * var(--aurey-height-gain));
+  .page-shell, .site-header, .site-footer {
+    width: var(--content-width);
+    max-width: none;
   }
+
+  .page-shell { padding-inline: 0; }
+
+  .skills-grid, .project-grid, .selected-projects-heading {
+    column-gap: var(--column-gap);
+  }
+
+  .skills-heading, .skills-editorial .section-heading, #featured .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
+
+  .skills-heading > div, .skills-editorial .section-heading > div,
+  #featured .aurey-visual { grid-column: span 2; }
+
+  .skills-heading > .muted, .skills-editorial .heading-aside {
+    max-width: 38ch;
+    margin: 0 0 4px;
+  }
+
+  .skills-heading h2, .work-preview .section-heading h2, #featured .section-heading h2 {
+    font-size: clamp(46px, 3.9vw, 62px);
+    line-height: 1.06;
+  }
+
+  .hero {
+    overflow: clip;
+    overflow-clip-margin: var(--page-gutter);
+  }
+
+
+
+  .skill-card h3 { font-size: 20px; }
+  .skill-note { font-size: 12px; }
+
+  .work-preview .project-card {
+    padding: clamp(22px, 1.8vw, 28px);
+    min-height: clamp(268px, 18vw, 292px);
+  }
+
+  .work-preview .project-card h3 { font-size: clamp(21px, 1.55vw, 25px); }
+  .work-preview .project-card .muted { max-width: 48ch; font-size: 13px; }
+  .case-block :is(p, li) { max-width: 75ch; }
+
+  #featured, .work-preview:has(.project-grid), .skills-systems, .proof-section {
+    padding-bottom: var(--section-space);
+  }
+
+  .skills-editorial { padding-bottom: 32px; }
+}
+
+/* The preview uses two project columns and stays inside the same right edge. */
+@media (min-width: 901px) {
+  #featured .aurey-visual { padding-inline: 16px; }
+}
+
+@media (min-width: 901px) and (max-width: 1099px) {
+  #featured .featured-grid {
+    grid-template-columns: calc(40% - 24px) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .work-preview .project-grid > .project-link:last-child { display: block; }
 }
 
 @media (max-width: 900px) {
@@ -206,7 +269,7 @@ body{position:relative;isolation:isolate;background:#08090b}main,.site-footer{po
 }
 
 /* The rotated ellipses fit on screen, but their rectangular boxes can scroll. */
-@media (min-width: 769px) and (max-width: 1320px) {
+@media (min-width: 769px) and (max-width: 1099px) {
   .hero {
     overflow: clip;
     overflow-clip-margin: 64px;
@@ -247,4 +310,275 @@ body{position:relative;isolation:isolate;background:#08090b}main,.site-footer{po
 @media (max-width: 620px) {
   .hero { --hero-gutter: 21px; }
   .hero-art { width: clamp(254px, 68vw, 271px); }
+}
+
+#featured {
+  padding-bottom: clamp(44px, 4.5vw, 68px);
+}
+
+#featured .section-heading {
+  display: block;
+  margin-bottom: clamp(16px, 1.5vw, 22px);
+}
+
+.featured-support {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+#featured .featured-intro {
+  align-self: start;
+  padding: 0;
+}
+
+@media (min-width: 901px) {
+  #featured .featured-intro { align-self: center; }
+}
+
+#featured .text-link {
+  margin-top: 18px;
+  padding-block: 5px;
+  gap: 10px;
+  border-bottom: 1px solid var(--accent);
+  color: #d4cbff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#featured .text-link:is(:hover, :focus-visible) {
+  color: var(--text);
+  border-color: currentColor;
+}
+
+/* Navigation shares the page's content edges inside a full-width surface. */
+.site-header {
+  --nav-gutter: var(--page-gutter, 64px);
+  inset: 0 0 auto;
+  width: auto;
+  max-width: none;
+  transform: none;
+  padding-block: calc(8px + env(safe-area-inset-top, 0px)) 8px;
+  padding-left: max(var(--nav-gutter), calc((100% - 1504px) / 2), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--nav-gutter), calc((100% - 1504px) / 2), env(safe-area-inset-right, 0px));
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(10, 11, 15, .96);
+  box-shadow: 0 3px 14px #0002;
+}
+
+#featured { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
+#skills { scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px)); }
+
+@media (min-width: 621px) {
+  .site-header .nav-dock {
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 767px) {
+  .site-header .nav-dock { gap: 2px; }
+  .site-header .nav-dock a { padding-inline: 7px; white-space: nowrap; }
+}
+
+@media (max-width: 620px) {
+  .site-header { --nav-gutter: 21px; }
+  .site-header .nav-dock {
+    top: calc(100% + 4px);
+    right: max(var(--nav-gutter), env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - 68px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 901px) {
+  .hero h1 { font-size: clamp(88px, 9.8vw, 152px); }
+}
+
+/* The simulation measures the glass floor from this area's own origin. */
+.skill-card .skill-pile { bottom: 0; }
+
+/* All three ellipses share the portrait center. Their minor radii clear
+   the painted frame, including when the tracks turn through 360 degrees. */
+.orbit-track {
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+  margin: 0;
+  translate: -50% -50%;
+  z-index: 1;
+}
+
+.orbit-track-a { --orbit-width: 118%; --orbit-height: 106%; }
+.orbit-track-b { --orbit-width: 122%; --orbit-height: 110%; }
+.orbit-track-c { --orbit-width: 110%; --orbit-height: 116%; }
+
+.orbit-track > span {
+  inset: auto;
+  translate: -50% -50%;
+}
+.orbit-track > .orbit-particle { left: 50%; top: 0; }
+.orbit-track > .accent-diamond { left: 0; top: 50%; }
+.orbit-track > .accent-cross {
+  left: 50%;
+  top: 100%;
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .hero-art { margin-block: clamp(18px, 5vw, 32px); }
+}
+
+@media (min-width: 769px) {
+  .hero { overflow-x: clip; overflow-y: visible; }
+}
+
+@media (max-width: 360px) {
+  .orbit-track-a { --orbit-width: 113%; }
+  .orbit-track-b { --orbit-width: 114%; }
+  .orbit-track-c { --orbit-width: 108%; --orbit-height: 112%; }
+  .orbit-track > .orbit-particle { box-shadow: 0 0 7px 1px #927af4; }
+  .orbit-track > .particle-b { box-shadow: 0 0 7px 1px #758bfa; }
+}
+
+.skill-pill { min-height: 43.16px; padding: 7.95px 11.36px; gap: 10.22px; font-size: 11.5px; }
+.skill-pill svg { width: 20.44px; height: 20.44px; }
+.skill-card-4 .skill-pill { min-height: 39.74px; padding: 6.81px 9.08px; gap: 7.95px; font-size: 10.22px; }
+
+@media (max-width: 620px) {
+  .skill-pill { min-height: 36.75px; padding: 7.35px 9.45px; gap: 9.45px; font-size: 9.98px; }
+  .skill-pill svg { width: 18.9px; height: 18.9px; }
+  .skill-card-4 .skill-pill { min-height: 34.65px; padding: 6.3px 8.4px; gap: 7.35px; font-size: 8.93px; }
+}
+.wordmark .sk-mark { object-fit: contain; }
+.site-footer a { color: #c8c6d4; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--text); text-decoration: underline; }
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .skill-card-4 .skill-pill { min-height: 38.8px; padding: 6.65px 8.87px; gap: 7.8px; font-size: 9.98px; }
+  .skill-card-4 .skill-pill svg { width: 19.95px; height: 19.95px; }
+}
+/* Responsive skill cards. Preferred pill tokens are shared across viewports;
+   only a narrow simulation bay may apply a measured container-size reduction. */
+.skills-unified {
+  padding-bottom: 72px;
+  --skill-card-height: 436px;
+  --skill-pile-top: 82px;
+  --skill-pile-side: 12px;
+  --skill-pile-bottom: 12px;
+  --skill-pill-preferred-font: 11.87px;
+  --skill-pill-preferred-height: 43.05px;
+  --skill-pill-preferred-pad-y: 6.83px;
+  --skill-pill-preferred-pad-x: 10.19px;
+  --skill-pill-preferred-gap: 9.03px;
+  --skill-pill-preferred-icon: 20.37px;
+}
+.skills-unified .skills-heading { margin: 0 0 28px; }
+.skills-unified .skills-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: 816px;
+  margin-inline: auto;
+}
+.skills-unified .skill-card {
+  height: var(--skill-card-height);
+  min-height: var(--skill-card-height);
+}
+.skills-unified .skill-pile {
+  top: var(--skill-pile-top);
+  right: var(--skill-pile-side);
+  bottom: var(--skill-pile-bottom);
+  left: var(--skill-pile-side);
+  --skill-scale-reference-width: 290px;
+  --skill-scale-reference-height: 245px;
+  --skill-scale-boundary-inset: 10.2px;
+  --skill-capacity-fill: 0.68;
+  --skill-pill-scale: 1;
+}
+.skills-unified .skill-pill {
+  box-sizing: border-box;
+  transform-origin: center center;
+  min-height: calc(var(--skill-pill-preferred-height) * var(--skill-pill-scale));
+  padding:
+    calc(var(--skill-pill-preferred-pad-y) * var(--skill-pill-scale))
+    calc(var(--skill-pill-preferred-pad-x) * var(--skill-pill-scale));
+  gap: calc(var(--skill-pill-preferred-gap) * var(--skill-pill-scale));
+  font-size: calc(var(--skill-pill-preferred-font) * var(--skill-pill-scale));
+}
+.skills-unified .skill-pill svg {
+  width: calc(var(--skill-pill-preferred-icon) * var(--skill-pill-scale));
+  height: calc(var(--skill-pill-preferred-icon) * var(--skill-pill-scale));
+}
+
+@media (min-width: 1420px) {
+  .skills-unified { --skill-card-height: 436px; }
+  .skills-unified .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+}
+
+@media (min-width: 1100px) and (max-width: 1419px) {
+  .skills-unified .skills-grid {
+    max-width: 816px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .skills-unified { --skill-card-height: 408px; }
+}
+
+@media (min-width: 800px) and (max-width: 900px) {
+  .skills-unified { --skill-card-height: 428px; }
+}
+
+@media (min-width: 621px) and (max-width: 799px) {
+  .skills-unified { --skill-card-height: 392px; }
+  .skills-unified .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 98%;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+}
+
+@media (max-width: 620px) {
+  .skills-unified {
+    --skill-card-height: 380px;
+    --skill-pile-top: 74px;
+    --skill-pile-side: 12px;
+    --skill-pile-bottom: 10px;
+  }
+  .skills-unified .skills-heading { display: block; margin-bottom: 22px; }
+  .skills-unified .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 98%;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+}
+
+@media (max-width: 360px) {
+  .skills-unified { --skill-card-height: 400px; }
+
+}
+/* Recover narrow-phone width while keeping 15px minimum side gutters. */
+@media (max-width: 405px) {
+  .skills-unified .skills-grid {
+    width: calc(100% + 12px);
+    max-width: 360px;
+    margin-inline: -6px;
+  }
 }

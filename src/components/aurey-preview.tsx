@@ -1,42 +1,41 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import styles from './aurey-preview.module.css';
 
-type Props = {
-  poster: string;
-  loop: string | null;
-};
+const assets = '/assets/projects/aurey';
 
-export function AureyPreview({ poster, loop }: Props) {
-  const ref = useRef<HTMLVideoElement>(null);
+export function AureyPreview() {
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const video = ref.current;
-    if (!video || !loop || !('IntersectionObserver' in window)) return;
+    const scene = sceneRef.current;
+    const video = videoRef.current;
+    if (!scene || !video || !('IntersectionObserver' in window)) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let inView = false;
     let attempt = 0;
 
-    // Removing the source also restores the poster after playback has started.
-    function restorePoster(element: HTMLVideoElement) {
-      if (element.hasAttribute('src')) {
-        element.removeAttribute('src');
-        element.load();
+    const restoreStill = () => {
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
       }
-    }
+    };
 
     const update = () => {
       const current = ++attempt;
       if (preference.matches) {
-        restorePoster(video);
+        restoreStill();
       } else if (!inView || document.hidden) {
         video.pause();
       } else {
-        if (!video.hasAttribute('src')) video.src = loop;
+        if (!video.hasAttribute('src')) video.src = `${assets}/videos/aurey-hero-transparent.webm`;
         void video.play().catch(() => {
-          if (attempt === current) restorePoster(video);
+          if (attempt === current) restoreStill();
         });
       }
     };
@@ -45,30 +44,42 @@ export function AureyPreview({ poster, loop }: Props) {
       inView = entry.isIntersecting && entry.intersectionRatio >= 0.1;
       update();
     }, { threshold: [0, 0.1] });
-    observer.observe(video);
+    observer.observe(scene);
     preference.addEventListener('change', update);
     document.addEventListener('visibilitychange', update);
     return () => {
-      attempt++;
+      ++attempt;
       observer.disconnect();
       preference.removeEventListener('change', update);
       document.removeEventListener('visibilitychange', update);
-      restorePoster(video);
+      video.pause();
     };
-  }, [loop]);
+  }, []);
 
   return (
-    <video
-      ref={ref}
-      className={styles.preview}
-      width={1128}
-      height={640}
-      poster={poster}
-      preload="none"
-      muted
-      playsInline
-      loop
-      aria-label="Aurey.app landing page showing the mascot beside the reflection interface"
-    />
+    <div className={styles.preview}>
+      <div className={styles.scene} ref={sceneRef}>
+        <Image
+          className={styles.landing}
+          src={`${assets}/images/landing-no-hero.png`}
+          width={1121}
+          height={639}
+          alt="Aurey.app landing page with Aurey facing the mirror beside the reflection prompt"
+          unoptimized
+        />
+        <video
+          className={styles.mascot}
+          ref={videoRef}
+          width={1920}
+          height={1080}
+          poster={`${assets}/images/mascot-rest.webp`}
+          preload="none"
+          muted
+          playsInline
+          loop
+          aria-hidden="true"
+        />
+      </div>
+    </div>
   );
 }

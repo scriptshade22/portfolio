@@ -1,11 +1,37 @@
 .preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1128 / 640;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #08080a;
+}
+
+.scene {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1121 / 639;
+  overflow: hidden;
+}
+
+.landing {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1128 / 640;
-  object-fit: contain;
-  border-radius: 11px;
-  background: #0d0e13;
+}
+
+/* Full 1920px alpha canvas, including its transparent margins. Coordinates
+   are in the 1121 × 639 landing capture; the original hero uses a 943px canvas. */
+.mascot {
+  position: absolute;
+  left: calc(100% * 371 / 1121);
+  top: calc(100% * 151 / 639);
+  width: calc(100% * 943 / 1121);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  background: transparent;
 }
 
 .frame:global(.aurey-visual) {
