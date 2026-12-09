@@ -582,3 +582,194 @@ body{position:relative;isolation:isolate;background:#08090b}main,.site-footer{po
     margin-inline: -6px;
   }
 }
+/* Server-rendered GitHub contribution calendar */
+.github-card > * { min-width: 0; }
+@media (max-width: 1199px) {
+  .github-card { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 24px; }
+}
+.contribution-panel {
+  container-type: inline-size;
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d0e13;
+}
+.contribution-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  color: #a7a7b3;
+  font-size: clamp(13px, 2.8cqi, 16px);
+}
+.contribution-panel-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  min-width: 0;
+}
+.contribution-total {
+  color: #f0eef8;
+  font: 600 clamp(34px, 6.2cqi, 44px)/1 var(--sans);
+  letter-spacing: -.04em;
+}
+.contribution-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  color: #b9afff;
+  font: 600 clamp(12px, 2cqi, 14px)/1.2 var(--mono);
+}
+.contribution-profile-link svg { width: 1.1em; height: 1.1em; }
+.contribution-profile-link:hover, .contribution-unavailable a:hover { color: #ded9ff; }
+.contribution-range {
+  margin: 10px 0 0;
+  color: #858592;
+  font: clamp(11px, 2.1cqi, 14px)/1.6 var(--mono);
+}
+.contribution-range span { color: #888894; }
+.contribution-scroll {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  margin-top: 16px;
+  padding: 14px 0 18px;
+  overscroll-behavior-x: contain;
+  scrollbar-color: rgba(166,154,255,.35) rgba(255,255,255,.04);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.contribution-calendar { width: 100%; }
+.contribution-months {
+  display: grid;
+  grid-template-columns: 36px repeat(var(--week-count), minmax(10px, 1fr));
+  column-gap: 5px;
+  align-items: end;
+  width: 100%;
+  height: 28px;
+  margin-bottom: 10px;
+  color: #9999a6;
+  font: 500 clamp(10px, 2.1cqi, 13px)/1 var(--mono);
+}
+.contribution-months span { white-space: nowrap; }
+.contribution-weeks {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px repeat(var(--week-count), minmax(10px, 1fr));
+  grid-template-rows: repeat(7, auto);
+  column-gap: 5px;
+  row-gap: 6px;
+  width: 100%;
+}
+.contribution-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5px;
+  color: #92929f;
+  font: 500 clamp(10px, 1.8cqi, 12px)/1 var(--mono);
+  white-space: nowrap;
+}
+.contribution-day, .contribution-legend i {
+  width: 100%;
+  min-width: 10px;
+  min-height: 10px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #24252b;
+}
+.contribution-day { position: relative; cursor: default; transition: border-color .15s, box-shadow .15s; }
+.contribution-day[data-level="first-quartile"], .contribution-legend i[data-level="first-quartile"] { background: #463c79; }
+.contribution-day[data-level="second-quartile"], .contribution-legend i[data-level="second-quartile"] { background: #6453a7; }
+.contribution-day[data-level="third-quartile"], .contribution-legend i[data-level="third-quartile"] { background: #8775db; }
+.contribution-day[data-level="fourth-quartile"], .contribution-legend i[data-level="fourth-quartile"] { background: #b0a0ff; }
+.contribution-day:hover, .contribution-day:focus-visible { z-index: 4; border-color: #e0d9ff; box-shadow: 0 0 0 2px rgba(160,145,255,.32); outline: none; }
+.contribution-tooltip {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 1px solid rgba(226,222,250,.16);
+  border-radius: 6px;
+  background: #17181f;
+  color: #f1effa;
+  font: clamp(10px, 1vw, 12px)/1.45 var(--mono);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.38);
+}
+.contribution-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.contribution-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9695a2;
+  font: 500 clamp(11px, 2cqi, 13px)/1.2 var(--mono);
+}
+.contribution-legend span:first-child { margin-right: 3px; }
+.contribution-legend span:last-child { margin-left: 3px; }
+.contribution-legend i {
+  width: clamp(12px, 2.2cqi, 15px);
+  min-width: 0;
+  min-height: 0;
+  flex: none;
+}
+.contribution-private-note {
+  max-width: 34ch;
+  margin: 0;
+  color: #9695a2;
+  font: clamp(10.5px, 1.8cqi, 12.5px)/1.55 var(--mono);
+}
+.contribution-unavailable { min-height: 190px; justify-content: center; gap: 12px; }
+.contribution-unavailable .eyebrow { margin-bottom: 0; color: #b1a5f7; font-size: clamp(10px, 1.6cqi, 12px); }
+.contribution-unavailable p:not(.eyebrow) { max-width: 38ch; margin: 0; color: #a5a4af; font-size: clamp(11px, 1.7cqi, 13px); line-height: 1.7; }
+.contribution-unavailable a { display: inline-flex; align-items: center; gap: 7px; color: #b9afff; font: 600 clamp(11px, 1.6cqi, 13px)/1.2 var(--mono); }
+.contribution-scroll:focus-visible { outline: 2px solid #aa9cff; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 900px) {
+  .contribution-panel { padding: 18px; }
+  .contribution-panel-footer { align-items: flex-start; }
+}
+@media (max-width: 620px) {
+  .contribution-panel { padding: 14px; }
+  .contribution-panel-heading { gap: 10px 14px; }
+  .contribution-panel-footer { justify-content: flex-start; }
+  .contribution-scroll { margin-right: -2px; }
+}
+
+@media (max-width: 640px) {
+  .contribution-scroll { overflow-x: auto; }
+}
+
+.github-intro { width: 100%; min-width: 0; text-align: left; }
+.github-intro .muted { font-size: 14px; }
+@media (min-width: 1200px) {
+  .github-intro { width: min(100%, 460px); margin-inline: auto; align-self: center; }
+  .github-intro h2 { font-size: clamp(44px, 3.5vw, 54px); }
+}
+@media (max-width: 1199px) {
+  .github-intro { width: 100%; margin-inline: 0; align-self: start; }
+}
+@media (max-width: 620px) {
+  .github-intro .muted { font-size: 13px; }
+}
